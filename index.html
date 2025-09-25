@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Jornada do Arquiteto Celestial</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="animated-bg"></div>
+
+    <div id="game-container">
+        <div id="story-screen" class="screen">
+            <div id="dialogue-wrapper">
+                <p id="story-text"></p>
+                <div id="choices-container"></div>
+            </div>
+        </div>
+
+        <div id="loading-screen" class="screen">
+            <div class="loading-content">
+                <div id="loading-spinner"></div>
+                <p id="loading-text">Mapeando o seu cosmos interior...</p>
+            </div>
+        </div>
+
+        <div id="report-screen" class="screen">
+            <div class="report-content">
+                <h2>O Seu Cosmos Interior Revelado</h2>
+                <p>A sua jornada criativa é um espelho dos seus sentimentos. Veja o perfil emocional que se manifestou:</p>
+                <div class="report-card final">
+                    <h4>Perfil Emocional da Jornada</h4>
+                    <p>Estresse: <strong id="final-stress"></strong></p>
+                    <p>Depressão: <strong id="final-depression"></strong></p>
+                    <p>Ansiedade: <strong id="final-anxiety"></strong></p>
+                </div>
+                <div id="narrative-report-container">
+                    <h4>Sua Jornada Refletida:</h4>
+                    <p id="narrative-report-text"></p>
+                </div>
+                <button class="choice-button" onclick="startGame()">Começar uma Nova Jornada</button>
+            </div>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>

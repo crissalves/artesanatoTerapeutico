@@ -1,0 +1,171 @@
+:root {
+    --bg-color: #120c18;
+    --primary-color: #c48efb;
+    --secondary-color: #8eb2fb;
+    --text-color: #e0e0e0;
+    --border-color: rgba(196, 142, 251, 0.3);
+    --glow-color-primary: rgba(196, 142, 251, 0.6);
+    --glow-color-secondary: rgba(142, 178, 251, 0.6);
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+    height: 100%;
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    overflow: hidden;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+}
+
+/* --- Fundo Cósmico Animado --- */
+#animated-bg {
+    position: fixed; top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: linear-gradient(315deg, rgba(142,178,251,0.2) 0%, rgba(196,142,251,0.2) 50%, rgba(20,15,30,0.2) 100%);
+    background-size: 400% 400%;
+    animation: gradient-flow 15s ease infinite;
+    z-index: 0;
+}
+
+@keyframes gradient-flow {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* --- LAYOUT E TRANSIÇÃO DE ECRÃS (A NOVA LÓGICA) --- */
+#game-container {
+    width: 100%;
+    height: 100%;
+    position: relative; /* O palco onde os ecrãs vivem */
+    z-index: 1;
+}
+
+.screen {
+    width: 100%;
+    height: 100%;
+    position: absolute; /* Todos os ecrãs se sobrepõem no mesmo lugar */
+    top: 0; left: 0;
+    
+    /* Centralização perfeita do conteúdo de cada ecrã */
+    display: grid;
+    place-items: center;
+
+    padding: 20px;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.6s ease-in-out, visibility 0.6s ease-in-out;
+}
+
+.screen.visible {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* --- Caixa de Diálogo Central --- */
+#dialogue-wrapper {
+    background: rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--border-color);
+    border-radius: 20px;
+    padding: 40px;
+    max-width: 700px;
+    width: 100%;
+    text-align: center;
+    box-shadow: 0 0 30px rgba(196, 142, 251, 0.2);
+}
+
+#story-text {
+    font-size: 1.3em;
+    line-height: 1.7;
+    margin: 0 0 30px 0;
+    min-height: 100px;
+    color: var(--primary-color);
+    text-shadow: 0 0 8px var(--glow-color-primary);
+}
+
+#choices-container {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+}
+
+.choice-button {
+    background: transparent;
+    border: 2px solid var(--secondary-color);
+    color: var(--secondary-color);
+    padding: 15px 30px;
+    border-radius: 50px;
+    font-size: 1.1em;
+    cursor: pointer;
+    transition: all 0.3s ease-in-out;
+    font-family: 'Cinzel', serif;
+    width: 100%;
+    max-width: 400px;
+    box-shadow: 0 0 10px rgba(142, 178, 251, 0.3);
+}
+.choice-button:hover {
+    background-color: var(--secondary-color);
+    color: var(--bg-color);
+    box-shadow: 0 0 25px var(--secondary-color);
+    transform: translateY(-2px);
+}
+
+/* --- ECRÃ DE LOADING --- */
+#loading-spinner {
+    width: 80px; height: 80px;
+    border: 5px solid var(--border-color);
+    border-top-color: var(--primary-color);
+    border-radius: 50%;
+    margin: 0 auto 20px auto;
+    animation: spin 1.5s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+#loading-text {
+    font-family: 'Cinzel', serif;
+    font-size: 1.2em;
+    color: var(--secondary-color);
+    text-shadow: 0 0 10px var(--glow-color-secondary);
+}
+
+/* --- ECRÃ DE RELATÓRIO FINAL --- */
+#report-screen {
+    overflow-y: auto; /* Permite scroll se o conteúdo for muito grande */
+}
+.report-content {
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--border-color);
+    border-radius: 20px;
+    padding: 40px;
+    max-width: 700px;
+    width: 100%;
+    box-shadow: 0 0 40px rgba(196, 142, 251, 0.3);
+    margin: 5vh 0; /* Margem vertical para não colar no topo/fundo */
+    animation: fadeInScale 1s ease-out forwards;
+}
+
+@keyframes fadeInScale {
+    from { opacity: 0; transform: scale(0.95); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+h2 { font-family: 'Cinzel', serif; color: var(--primary-color); font-size: 2.8em; text-shadow: 0 0 20px var(--primary-color); margin-bottom: 20px; letter-spacing: 1px; text-align: center; }
+.report-content > p { font-size: 1.1em; margin-bottom: 30px; color: var(--text-color); max-width: 500px; line-height: 1.6; text-align: center; margin-left: auto; margin-right: auto; }
+.report-card { background: rgba(0,0,0,0.3); border-radius: 15px; padding: 25px 30px; width: 100%; max-width: 450px; text-align: left; margin: 0 auto 25px auto; box-shadow: 0 0 20px var(--glow-color-secondary); }
+.report-card h4 { text-align: center; font-family: 'Cinzel', serif; color: var(--secondary-color); font-size: 1.4em; margin-bottom: 15px; text-shadow: 0 0 10px var(--glow-color-secondary); }
+.report-card p { margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; }
+.report-card strong { font-size: 1.3em; color: var(--primary-color); text-shadow: 0 0 10px var(--glow-color-primary); font-family: 'Cinzel', serif; }
+.report-card .category { font-size: 0.9em; color: var(--secondary-color); font-weight: normal; text-shadow: none; }
+#narrative-report-container { margin-top: 25px; max-width: 500px; background: rgba(0,0,0,0.25); padding: 25px; border-radius: 15px; text-align: left; line-height: 1.6; border: 1px solid rgba(142, 178, 251, 0.15); box-shadow: inset 0 0 10px rgba(142, 178, 251, 0.1); margin-left: auto; margin-right: auto; }
+#narrative-report-container h4 { text-align: center; color: var(--text-color); font-family: 'Cinzel', serif; font-size: 1.2em; margin-bottom: 15px; }
+.report-content .choice-button { margin-top: 30px; animation: pulse 2.5s infinite ease-in-out; }
+@keyframes pulse { 0% { transform: scale(1); box-shadow: 0 0 15px var(--secondary-color); } 50% { transform: scale(1.03); box-shadow: 0 0 30px var(--secondary-color); } 100% { transform: scale(1); box-shadow: 0 0 15px var(--secondary-color); } }
